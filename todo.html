@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Todo List</title>
+    <link rel="stylesheet" href="todo.css">
+</head>
+<body id="body">
+    <header>
+        <h1>This is the Todo List</h1>
+    </header>
+    <div>
+        <table>
+            <tr>
+                <th>Job</th>
+                <th>Description</th>
+                <th>Start Date</th>
+                <th>End Date</th>
+                <th>Completed?</th>
+            </tr>
+            <tr>
+                <td>
+                    <label>ENTER JOB</label><br>
+                    <input type="text" placeholder="Enter job">
+                </td>
+                <td>
+                    <label>ENTER DESCRIPTION</label><br>
+                    <input type="text" placeholder="Enter description">
+                </td>
+                <td>
+                    <label>STARTING DATE</label><br>
+                    <input type="date">
+                </td>
+                <td>
+                    <label>ENDING DATE</label><br>
+                    <input type="date">
+                </td>
+                <td>
+                    <label>Completed?</label><br>
+                    <input type="radio" name="status" value="Yes"> Yes<br>
+                    <input type="radio" name="status" value="No"> No
+                </td>
+            </tr>
+        </table>
+        <button onclick="todo()">Add Event</button>
+    </div>
+    <footer>
+        <p>&copy; 2025 My ToDo App </p>
+    </footer>
+    <script>
+        function todo() {
+            const job = document.querySelectorAll('input[type="text"]')[0].value;
+            const description = document.querySelectorAll('input[type="text"]')[1].value;
+            const startDate = document.querySelectorAll('input[type="date"]')[0].value;
+            const endDate = document.querySelectorAll('input[type="date"]')[1].value;
+            const statusRadio = document.querySelector('input[name="status"]:checked');
+            const status = statusRadio ? statusRadio.value : "";
+
+            if (job && description && startDate && endDate && status) {
+                const table = document.querySelector("table");
+                const newRow = table.insertRow(-1);
+                newRow.innerHTML = `
+                    <td>${job}</td>
+                    <td>${description}</td>
+                    <td>${startDate}</td>
+                    <td>${endDate}</td>
+                    <td>${status}</td>
+                `;
+            } else {
+                alert("Please fill in all fields and select task status.");
+            }
+        }
+    </script>
+
+</body>
+</html>
